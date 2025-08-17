@@ -1,0 +1,21 @@
+date,product,category,revenue,quantity,region
+2023-01-15,Product A,Electronics,12000,24,North
+2023-01-20,Product B,Clothing,8500,17,South
+2023-01-25,Product C,Electronics,15600,31,East
+2023-02-01,Product A,Electronics,13200,26,West
+2023-02-05,Product D,Books,4200,84,North
+2023-02-10,Product B,Clothing,9200,18,South
+2023-02-15,Product E,Electronics,18900,38,East
+2023-02-20,Product C,Electronics,16800,33,West
+2023-03-01,Product A,Electronics,14400,28,North
+2023-03-05,Product F,Clothing,7800,15,South
+2023-03-10,Product B,Clothing,9900,19,East
+2023-03-15,Product D,Books,4800,96,West
+2023-03-20,Product C,Electronics,18000,36,North
+2023-03-25,Product E,Electronics,21000,42,South
+2023-04-01,Product A,Electronics,15600,30,East
+2023-04-05,Product G,Electronics,22500,45,West
+2023-04-10,Product B,Clothing,10500,21,North
+2023-04-15,Product F,Clothing,8400,16,South
+2023-04-20,Product C,Electronics,19200,38,East
+2023-04-25,Product D,Books,5400,108,West

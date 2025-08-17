@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATASAGE - AI Data Analysis Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+        }
+        
+        .response h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .response pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        
+        .visualization {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .visualization img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .error {
+            background: #fed7d7;
+            border-left-color: #e53e3e;
+            color: #c53030;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            border-left-color: #38a169;
+            color: #2f855a;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 DATASAGE</h1>
+            <p>AI Data Analysis Agent</p>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('chat')">💬 Chat</div>
+                <div class="tab" onclick="showTab('upload')">📁 Upload</div>
+                <div class="tab" onclick="showTab('database')">🗄️ Database</div>
+                <div class="tab" onclick="showTab('visualize')">📊 Visualize</div>
+            </div>
+            
+            <!-- Chat Tab -->
+            <div id="chat" class="tab-content active">
+                <div class="section">
+                    <h2>Ask Questions</h2>
+                    <div class="form-group">
+                        <label for="sessionId">Session ID:</label>
+                        <input type="text" id="sessionId" value="user_session_001" placeholder="Enter session ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataSource">Data Source (optional):</label>
+                        <select id="dataSource">
+                            <option value="">Select data source...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="question">Your Question:</label>
+                        <textarea id="question" rows="3" placeholder="Ask me anything about your data..."></textarea>
+                    </div>
+                    <button onclick="askQuestion()">Ask Question</button>
+                    <div id="chatResponse" class="response" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Upload Tab -->
+            <div id="upload" class="tab-content">
+                <div class="section">
+                    <h2>Upload CSV File</h2>
+                    <div class="form-group">
+                        <label for="csvFile">Select CSV File:</label>
+                        <input type="file" id="csvFile" accept=".csv">
+                    </div>
+                    <button onclick="uploadFile()">Upload File</button>
+                    <div id="uploadResponse" class="response" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Database Tab -->
+            <div id="database" class="tab-content">
+                <div class="section">
+                    <h2>Connect to Database</h2>
+                    <div class="form-group">
+                        <label for="dbHost">Host:</label>
+                        <input type="text" id="dbHost" value="localhost" placeholder="Database host">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbPort">Port:</label>
+                        <input type="number" id="dbPort" value="5432" placeholder="Database port">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbName">Database:</label>
+                        <input type="text" id="dbName" placeholder="Database name">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbUser">Username:</label>
+                        <input type="text" id="dbUser" placeholder="Database username">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbPassword">Password:</label>
+                        <input type="password" id="dbPassword" placeholder="Database password">
+                    </div>
+                    <button onclick="connectDatabase()">Connect</button>
+                    <div id="dbResponse" class="response" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Visualize Tab -->
+            <div id="visualize" class="tab-content">
+                <div class="section">
+                    <h2>Create Visualization</h2>
+                    <div class="form-group">
+                        <label for="vizDataSource">Data Source:</label>
+                        <select id="vizDataSource">
+                            <option value="">Select data source...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vizChartType">Chart Type:</label>
+                        <select id="vizChartType">
+                            <option value="bar">Bar Chart</option>
+                            <option value="line">Line Chart</option>
+                            <option value="pie">Pie Chart</option>
+                            <option value="scatter">Scatter Plot</option>
+                            <option value="histogram">Histogram</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vizXCol">X Column:</label>
+                        <input type="text" id="vizXCol" placeholder="Column name for X-axis">
+                    </div>
+                    <div class="form-group">
+                        <label for="vizYCol">Y Column:</label>
+                        <input type="text" id="vizYCol" placeholder="Column name for Y-axis">
+                    </div>
+                    <div class="form-group">
+                        <label for="vizTitle">Title:</label>
+                        <input type="text" id="vizTitle" placeholder="Chart title">
+                    </div>
+                    <button onclick="createVisualization()">Create Chart</button>
+                    <div id="vizResponse" class="response" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        // Load data sources
+        async function loadDataSources() {
+            try {
+                const response = await fetch(`${API_BASE}/data-sources`);
+                const data = await response.json();
+                
+                const selects = ['dataSource', 'vizDataSource'];
+                selects.forEach(selectId => {
+                    const select = document.getElementById(selectId);
+                    select.innerHTML = '<option value="">Select data source...</option>';
+                    data.data_sources.forEach(source => {
+                        const option = document.createElement('option');
+                        option.value = source;
+                        option.textContent = source;
+                        select.appendChild(option);
+                    });
+                });
+            } catch (error) {
+                console.error('Failed to load data sources:', error);
+            }
+        }
+        
+        // Ask question
+        async function askQuestion() {
+            const sessionId = document.getElementById('sessionId').value;
+            const dataSource = document.getElementById('dataSource').value;
+            const question = document.getElementById('question').value;
+            
+            if (!question.trim()) {
+                alert('Please enter a question');
+                return;
+            }
+            
+            const responseDiv = document.getElementById('chatResponse');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<div class="loading">🤔 Thinking...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/ask`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        session_id: sessionId,
+                        data_source: dataSource || null
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    let html = `
+                        <h3>Answer</h3>
+                        <p>${result.answer}</p>
+                        <p><strong>Confidence:</strong> ${(result.confidence * 100).toFixed(1)}%</p>
+                        <p><strong>Data Source:</strong> ${result.data_source || 'None'}</p>
+                    `;
+                    
+                    if (result.visualization) {
+                        html += `
+                            <div class="visualization">
+                                <h3>Visualization</h3>
+                                <img src="data:image/png;base64,${result.visualization}" alt="Chart">
+                            </div>
+                        `;
+                    }
+                    
+                    if (result.query_executed) {
+                        html += `
+                            <h3>Query Executed</h3>
+                            <pre>${result.query_executed}</pre>
+                        `;
+                    }
+                    
+                    responseDiv.innerHTML = html;
+                    responseDiv.className = 'response success';
+                } else {
+                    responseDiv.innerHTML = `<div class="error">Error: ${result.detail || 'Unknown error'}</div>`;
+                    responseDiv.className = 'response error';
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                responseDiv.className = 'response error';
+            }
+        }
+        
+        // Upload file
+        async function uploadFile() {
+            const fileInput = document.getElementById('csvFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            const responseDiv = document.getElementById('uploadResponse');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<div class="loading">📤 Uploading...</div>';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                const response = await fetch(`${API_BASE}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    responseDiv.innerHTML = `
+                        <div class="success">
+                            <h3>Upload Successful</h3>
+                            <p>${result.message}</p>
+                            <p><strong>File:</strong> ${result.filename}</p>
+                            <p><strong>Rows:</strong> ${result.rows}</p>
+                            <p><strong>Columns:</strong> ${result.columns.join(', ')}</p>
+                        </div>
+                    `;
+                    responseDiv.className = 'response success';
+                    
+                    // Reload data sources
+                    loadDataSources();
+                } else {
+                    responseDiv.innerHTML = `<div class="error">Error: ${result.detail || 'Upload failed'}</div>`;
+                    responseDiv.className = 'response error';
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                responseDiv.className = 'response error';
+            }
+        }
+        
+        // Connect to database
+        async function connectDatabase() {
+            const host = document.getElementById('dbHost').value;
+            const port = document.getElementById('dbPort').value;
+            const database = document.getElementById('dbName').value;
+            const username = document.getElementById('dbUser').value;
+            const password = document.getElementById('dbPassword').value;
+            
+            if (!host || !port || !database || !username || !password) {
+                alert('Please fill in all database fields');
+                return;
+            }
+            
+            const responseDiv = document.getElementById('dbResponse');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<div class="loading">🔌 Connecting...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/connect`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        host: host,
+                        port: parseInt(port),
+                        database: database,
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    responseDiv.innerHTML = `
+                        <div class="success">
+                            <h3>Connection Successful</h3>
+                            <p>${result.message}</p>
+                            <p><strong>Tables:</strong> ${result.schema_info.total_tables}</p>
+                        </div>
+                    `;
+                    responseDiv.className = 'response success';
+                    
+                    // Reload data sources
+                    loadDataSources();
+                } else {
+                    responseDiv.innerHTML = `<div class="error">Error: ${result.message}</div>`;
+                    responseDiv.className = 'response error';
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                responseDiv.className = 'response error';
+            }
+        }
+        
+        // Create visualization
+        async function createVisualization() {
+            const dataSource = document.getElementById('vizDataSource').value;
+            const chartType = document.getElementById('vizChartType').value;
+            const xCol = document.getElementById('vizXCol').value;
+            const yCol = document.getElementById('vizYCol').value;
+            const title = document.getElementById('vizTitle').value;
+            
+            if (!dataSource) {
+                alert('Please select a data source');
+                return;
+            }
+            
+            const responseDiv = document.getElementById('vizResponse');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<div class="loading">📊 Creating chart...</div>';
+            
+            try {
+                const params = new URLSearchParams({
+                    chart_type: chartType,
+                    data_source: dataSource
+                });
+                
+                if (xCol) params.append('x_col', xCol);
+                if (yCol) params.append('y_col', yCol);
+                if (title) params.append('title', title);
+                
+                const response = await fetch(`${API_BASE}/visualize?${params}`);
+                const result = await response.json();
+                
+                if (response.ok && result.visualization) {
+                    responseDiv.innerHTML = `
+                        <div class="success">
+                            <h3>Visualization Created</h3>
+                            <div class="visualization">
+                                <img src="data:image/png;base64,${result.visualization}" alt="Chart">
+                            </div>
+                        </div>
+                    `;
+                    responseDiv.className = 'response success';
+                } else {
+                    responseDiv.innerHTML = `<div class="error">Error: ${result.error || 'Failed to create visualization'}</div>`;
+                    responseDiv.className = 'response error';
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                responseDiv.className = 'response error';
+            }
+        }
+        
+        // Load data sources on page load
+        document.addEventListener('DOMContentLoaded', loadDataSources);
+    </script>
+</body>
+</html>
